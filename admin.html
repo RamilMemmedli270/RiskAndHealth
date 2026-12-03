@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Məqalələr Admin Paneli | “Risk and Health” MMC</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <style>
+    body {
+      background: #F1F5F9;
+      min-height: 100vh;
+    }
+
+    .admin-topbar {
+      background: #0D2D62;
+      color: #FFFFFF;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .admin-topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .admin-brand strong {
+      font-size: 16px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .admin-brand span {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    .admin-wrap {
+      max-width: 1140px;
+      margin: 34px auto 60px;
+      padding: 0 20px;
+    }
+
+    .login-card {
+      max-width: 440px;
+      margin: 70px auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .login-card h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .login-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .admin-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-dark);
+    }
+
+    .admin-card h2 i {
+      color: #CA8A04;
+    }
+
+    .alert-msg {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .alert-msg.ok {
+      display: block;
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+
+    .alert-msg.err {
+      display: block;
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+    }
+
+    .article-admin-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .article-admin-item {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px;
+      background: #F8FAFC;
+    }
+
+    .article-admin-item-cat {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0D2D62;
+      background: #E0E7FF;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .article-admin-item h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .article-admin-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .article-admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-sm-view { background: #E2E8F0; color: #0F172A; }
+    .btn-sm-edit { background: #DBEAFE; color: #1E40AF; }
+    .btn-sm-del { background: #FEE2E2; color: #991B1B; }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <a href="articles.html" class="admin-brand">
+        <div class="brand-logo-box">
+          <img src="assets/images/logo.png?v=3" alt="Risk and Health MMC">
+        </div>
+        <div>
+          <strong>“Risk and Health” MMC — Məqalə İdarəetməsi</strong>
+          <span>Admin Panel</span>
+        </div>
+      </a>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="articles.html" class="btn-primary" style="padding:9px 16px; font-size:13.5px;">
+          <i class="fa-solid fa-globe"></i> Sayta Bax
+        </a>
+        <button type="button" id="logoutBtn" class="btn-dark" style="display:none; padding:9px 16px; font-size:13.5px;">
+          <i class="fa-solid fa-right-from-bracket"></i> Çıxış
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="login-card" style="display:none;">
+      <h1>Admin Girişi</h1>
+      <p>Məqalə əlavə etmək və idarə etmək üçün daxil olun.</p>
+      <div id="loginAlert" class="alert-msg"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">E-poçt</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="admin@riskandhealth.az" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Şifrə</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn-primary" style="width:100%; justify-content:center;">
+          Daxil Ol <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboardSection" style="display:none;">
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h2 id="formHeading"><i class="fa-solid fa-pen-to-square"></i> Yeni Məqalə Əlavə Et</h2>
+          <div id="formAlert" class="alert-msg"></div>
+
+          <form id="articleForm">
+            <input type="hidden" id="editArticleId">
+            <input type="hidden" id="existingImageUrl">
+
+            <div class="form-group">
+              <label for="artCategory">Kateqoriya</label>
+              <select id="artCategory" class="form-control">
+                <option value="Əməyin Mühafizəsi və SƏTƏM">Əməyin Mühafizəsi və SƏTƏM</option>
+                <option value="Hüquqi Xidmətlər">Hüquqi Xidmətlər</option>
+                <option value="İnsan Resursları və Kadr">İnsan Resursları və Kadr</option>
+                <option value="Mühasibat və Vergi">Mühasibat və Vergi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="artTitle">Məqalənin Başlığı *</label>
+              <input type="text" id="artTitle" class="form-control" placeholder="Məs: Əməyin mühafizəsi sahəsində işəgötürənin məsuliyyəti" required>
+            </div>
+
+            <div class="form-group">
+              <label for="artSummary">Qısa Məzmun (kartda görünən hissə) *</label>
+              <textarea id="artSummary" class="form-control" style="min-height:80px;" placeholder="1-2 cümləlik qısa giriş..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="artBody">Əsas Mətn *</label>
+              <textarea id="artBody" class="form-control" style="min-height:130px;" placeholder="Məqalənin əsas mətni (abzaslar arası boş sətir qoyun)..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="artListTitle">Maddələr Başlığı (istəyə bağlı)</label>
+              <input type="text" id="artListTitle" class="form-control" value="Bu məsuliyyət aşağıdakıları əhatə edir:">
+            </div>
+
+            <div class="form-group">
+              <label for="artItems">Maddələr Siyahısı (istəyə bağlı — hər sətrə 1 bənd)</label>
+              <textarea id="artItems" class="form-control" style="min-height:110px;" placeholder="Hər sətirdə 1 maddə yazın..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="artHighlight">Vurğu Başlığı (istəyə bağlı)</label>
+              <input type="text" id="artHighlight" class="form-control" placeholder="Məs: Əməyin mühafizəsi yalnız SƏTƏM mütəxəssisinin işi deyil!">
+            </div>
+
+            <div class="form-group">
+              <label for="artOutro">Son Nəticə Mətni (istəyə bağlı)</label>
+              <textarea id="artOutro" class="form-control" style="min-height:85px;" placeholder="Yekun fikirlər..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="artLegal">Hüquqi Əsas (istəyə bağlı)</label>
+              <input type="text" id="artLegal" class="form-control" placeholder="Məs: Azərbaycan Respublikası Əmək Məcəlləsinin 215-ci maddəsi">
+            </div>
+
+            <div class="form-group">
+              <label for="artImage">Şəkil Yüklə (istəyə bağlı)</label>
+              <input type="file" id="artImage" class="form-control" accept="image/*">
+              <span class="hint-text">Şəkil seçməsəniz, seçdiyiniz kateqoriyaya uyğun hazır şəkil avtomatik qoyulacaq.</span>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="submit" id="saveArticleBtn" class="btn-primary" style="flex:1; justify-content:center;">
+                <i class="fa-solid fa-check"></i> Yadda Saxla və Yayımla
+              </button>
+              <button type="button" id="cancelEditBtn" class="btn-dark" style="display:none;">
+                Ləğv Et
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2><i class="fa-solid fa-newspaper"></i> Yayımlanmış Məqalələr</h2>
+          <div id="articlesList" class="article-admin-list">
+            <p style="color:#64748B;">Yüklənir...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/articles-data.js?v=1"></script>
+  <script src="js/supabase-articles.js?v=1"></script>
+  <script>
+    const sb = getSupabaseClient();
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginAlert = document.getElementById("loginAlert");
+    const formAlert = document.getElementById("formAlert");
+    let cachedArticles = [];
+
+    function showMsg(el, text, isOk) {
+      el.textContent = text;
+      el.className = "alert-msg " + (isOk ? "ok" : "err");
+    }
+
+    async function checkSession() {
+      if (!sb) {
+        showMsg(loginAlert, "Supabase kitabxanası yüklənmədi.", false);
+        loginSection.style.display = "block";
+        return;
+      }
+      const { data } = await sb.auth.getSession();
+      if (data?.session) {
+        loginSection.style.display = "none";
+        dashboardSection.style.display = "block";
+        logoutBtn.style.display = "inline-flex";
+        loadAdminArticles();
+      } else {
+        loginSection.style.display = "block";
+        dashboardSection.style.display = "none";
+        logoutBtn.style.display = "none";
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginAlert.className = "alert-msg";
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+
+      if (error) {
+        showMsg(loginAlert, "E-poçt və ya şifrə yanlışdır.", false);
+        return;
+      }
+      checkSession();
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await sb.auth.signOut();
+      checkSession();
+    });
+
+    async function loadAdminArticles() {
+      const listEl = document.getElementById("articlesList");
+      const { data, error } = await sb
+        .from("articles")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        listEl.innerHTML = `<p style="color:#991B1B;">Xəta: ${escapeHtml(error.message)}</p>`;
+        return;
+      }
+
+      cachedArticles = data || [];
+      if (!cachedArticles.length) {
+        listEl.innerHTML = '<p style="color:#64748B;">Hələ məqalə yoxdur. Soldan ilk məqaləni əlavə edin.</p>';
+        return;
+      }
+
+      listEl.innerHTML = cachedArticles.map((a) => `
+        <div class="article-admin-item">
+          <span class="article-admin-item-cat">${escapeHtml(a.category)}</span>
+          <h3>${escapeHtml(a.title)}</h3>
+          <p>${escapeHtml(a.summary)}</p>
+          <div class="article-admin-actions">
+            <a href="article-detail.html?id=${a.id}" target="_blank" class="btn-sm btn-sm-view">
+              <i class="fa-solid fa-eye"></i> Bax
+            </a>
+            <button type="button" class="btn-sm btn-sm-edit" onclick="startEdit(${a.id})">
+              <i class="fa-solid fa-pen"></i> Dəyiş
+            </button>
+            <button type="button" class="btn-sm btn-sm-del" onclick="deleteArticle(${a.id})">
+              <i class="fa-solid fa-trash"></i> Sil
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.startEdit = function (id) {
+      const a = cachedArticles.find((x) => x.id === id);
+      if (!a) return;
+      document.getElementById("editArticleId").value = a.id;
+      document.getElementById("existingImageUrl").value = a.image_url || "";
+      document.getElementById("artCategory").value = a.category || "Əməyin Mühafizəsi və SƏTƏM";
+      document.getElementById("artTitle").value = a.title || "";
+      document.getElementById("artSummary").value = a.summary || "";
+      document.getElementById("artBody").value = a.body || "";
+      document.getElementById("artListTitle").value = a.list_title || "";
+      document.getElementById("artItems").value = a.items_text || "";
+      document.getElementById("artHighlight").value = a.highlight_title || "";
+      document.getElementById("artOutro").value = a.outro || "";
+      document.getElementById("artLegal").value = a.legal_basis || "";
+      document.getElementById("formHeading").innerHTML = '<i class="fa-solid fa-pen"></i> Məqaləni Redaktə Et';
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    function resetArticleForm() {
+      document.getElementById("articleForm").reset();
+      document.getElementById("editArticleId").value = "";
+      document.getElementById("existingImageUrl").value = "";
+      document.getElementById("artListTitle").value = "Bu məsuliyyət aşağıdakıları əhatə edir:";
+      document.getElementById("formHeading").innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Yeni Məqalə Əlavə Et';
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetArticleForm);
+
+    window.deleteArticle = async function (id) {
+      if (!confirm("Bu məqaləni silmək istədiyinizə əminsiniz?")) return;
+      const { error } = await sb.from("articles").delete().eq("id", id);
+      if (error) {
+        showMsg(formAlert, "Silinmə zamanı xəta: " + error.message, false);
+        return;
+      }
+      showMsg(formAlert, "Məqalə silindi.", true);
+      loadAdminArticles();
+    };
+
+    document.getElementById("articleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formAlert.className = "alert-msg";
+      const btn = document.getElementById("saveArticleBtn");
+      btn.disabled = true;
+
+      let imageUrl = document.getElementById("existingImageUrl").value || null;
+      const fileInput = document.getElementById("artImage");
+
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const fileName = `art_${Date.now()}.${ext}`;
+        const { error: uploadErr } = await sb.storage
+          .from("article-images")
+          .upload(fileName, file, { upsert: true });
+
+        if (uploadErr) {
+          showMsg(formAlert, "Şəkil yüklənə bilmədi: " + uploadErr.message, false);
+          btn.disabled = false;
+          return;
+        }
+        const { data: pub } = sb.storage.from("article-images").getPublicUrl(fileName);
+        imageUrl = pub?.publicUrl || null;
+      }
+
+      const payload = {
+        category: document.getElementById("artCategory").value,
+        title: document.getElementById("artTitle").value.trim(),
+        summary: document.getElementById("artSummary").value.trim(),
+        body: document.getElementById("artBody").value.trim(),
+        list_title: document.getElementById("artListTitle").value.trim() || null,
+        items_text: document.getElementById("artItems").value.trim() || null,
+        highlight_title: document.getElementById("artHighlight").value.trim() || null,
+        outro: document.getElementById("artOutro").value.trim() || null,
+        legal_basis: document.getElementById("artLegal").value.trim() || null,
+        image_url: imageUrl
+      };
+
+      const editId = document.getElementById("editArticleId").value;
+      const { error } = editId
+        ? await sb.from("articles").update(payload).eq("id", Number(editId))
+        : await sb.from("articles").insert([payload]);
+
+      btn.disabled = false;
+
+      if (error) {
+        showMsg(formAlert, "Yadda saxlama xətası: " + error.message, false);
+        return;
+      }
+
+      showMsg(formAlert, editId ? "Məqalə yeniləndi!" : "Məqalə yayımlandı!", true);
+      resetArticleForm();
+      loadAdminArticles();
+    });
+
+    checkSession();
+  </script>
+</body>
+</html>

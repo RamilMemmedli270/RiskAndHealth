@@ -130,61 +130,71 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/articles-data.js?v=1"></script>
+  <script src="js/supabase-articles.js?v=1"></script>
   <script>
     const mobileToggle = document.getElementById("mobileToggle");
     const navLinks = document.getElementById("navLinks");
     mobileToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
 
     const params = new URLSearchParams(window.location.search);
-    const id = Number(params.get("id")) || 1;
-    const article = ARTICLES_DATA.find((a) => a.id === id) || ARTICLES_DATA[0];
+    const id = params.get("id") || "1";
 
-    document.title = `${article.title} | “Risk and Health” MMC`;
-    document.getElementById("adBreadcrumb").textContent = article.category;
-    document.getElementById("adTitle").textContent = article.title;
-    document.getElementById("adMeta").textContent = `${article.category} · ${article.readTime}`;
+    fetchArticleById(id).then((article) => {
+      if (!article) {
+        document.getElementById("adTitle").textContent = "Məqalə tapılmadı";
+        return;
+      }
 
-    document.getElementById("articleDetailContainer").innerHTML = `
-      <div class="article-detail-card">
-        <img class="article-detail-cover" src="${article.image}" alt="${article.title}">
+      document.title = `${article.title} | “Risk and Health” MMC`;
+      document.getElementById("adBreadcrumb").textContent = article.category;
+      document.getElementById("adTitle").textContent = article.title;
+      document.getElementById("adMeta").textContent = `${article.category} · ${article.readTime}`;
 
-        <div class="article-detail-content">
-          ${article.intro.map((p) => `<p>${p}</p>`).join("")}
+      document.getElementById("articleDetailContainer").innerHTML = `
+        <div class="article-detail-card">
+          <img class="article-detail-cover" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}">
 
-          ${article.items && article.items.length ? `
-            <h2 class="article-subhead">${article.listTitle}</h2>
-            <ul class="sd-list">
-              ${article.items.map((item) => `<li><i class="fa-solid fa-circle-check"></i><span>${item}</span></li>`).join("")}
-            </ul>
-          ` : ""}
+          <div class="article-detail-content">
+            ${article.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
 
-          ${article.highlightTitle ? `
-            <div class="article-callout">
-              <h3><i class="fa-solid fa-scale-balanced"></i> ${article.highlightTitle}</h3>
-              ${article.outro.map((p) => `<p>${p}</p>`).join("")}
+            ${article.items && article.items.length ? `
+              <h2 class="article-subhead">${escapeHtml(article.listTitle)}</h2>
+              <ul class="sd-list">
+                ${article.items.map((item) => `<li><i class="fa-solid fa-circle-check"></i><span>${escapeHtml(item)}</span></li>`).join("")}
+              </ul>
+            ` : ""}
+
+            ${(article.highlightTitle || (article.outro && article.outro.length)) ? `
+              <div class="article-callout">
+                ${article.highlightTitle ? `<h3><i class="fa-solid fa-scale-balanced"></i> ${escapeHtml(article.highlightTitle)}</h3>` : ""}
+                ${article.outro.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+              </div>
+            ` : ""}
+
+            ${article.legalBasis ? `
+              <div class="article-legal-box">
+                <i class="fa-solid fa-book-open"></i>
+                <div>
+                  <strong>Hüquqi əsas:</strong>
+                  <span>${escapeHtml(article.legalBasis)}</span>
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="article-detail-actions">
+              <a href="articles.html" class="btn-dark">
+                <i class="fa-solid fa-arrow-left"></i> Bütün Məqalələr
+              </a>
+              <a href="contact.html" class="btn-primary">
+                Məsləhət al <i class="fa-solid fa-arrow-right"></i>
+              </a>
             </div>
-          ` : ""}
-
-          <div class="article-legal-box">
-            <i class="fa-solid fa-book-open"></i>
-            <div>
-              <strong>Hüquqi əsas:</strong>
-              <span>${article.legalBasis}</span>
-            </div>
-          </div>
-
-          <div class="article-detail-actions">
-            <a href="articles.html" class="btn-dark">
-              <i class="fa-solid fa-arrow-left"></i> Bütün Məqalələr
-            </a>
-            <a href="contact.html" class="btn-primary">
-              Məsləhət al <i class="fa-solid fa-arrow-right"></i>
-            </a>
           </div>
         </div>
-      </div>
-    `;
+      `;
+    });
   </script>
 </body>
 </html>
