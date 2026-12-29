@@ -1,0 +1,19 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: "0 6 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping RiskAndHealth Supabase REST API
+        run: |
+          curl -sfS "https://zbcdjytapbcrtxopaemq.supabase.co/rest/v1/articles?select=id&limit=1" \
+            -H "apikey: sb_publishable_qOLmCcDMyH4eQWGhXawZOg_6ET9LF8v" \
+            -H "Accept: application/json" > /dev/null
+          echo "Supabase keep-alive ping succeeded."
